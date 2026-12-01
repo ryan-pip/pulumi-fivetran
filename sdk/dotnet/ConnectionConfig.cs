@@ -157,8 +157,8 @@ namespace Pulumi.Fivetran
     ///         }),
     ///         Auth = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
     ///         {
-    ///             ["user"] = dbCreds.SecretString.Username,
-    ///             ["password"] = dbCreds.SecretString.Password,
+    ///             ["user"] = dbCreds.SecretString["username"],
+    ///             ["password"] = dbCreds.SecretString["password"],
     ///         }),
     ///         RunSetupTests = true,
     ///         TrustCertificates = true,
