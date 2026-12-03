@@ -361,11 +361,11 @@ class ConnectionV2Schedule(dict):
                  schedule_type: Optional[_builtins.str] = None,
                  time_of_day: Optional[_builtins.str] = None):
         """
-        :param _builtins.str cron: The cron expression for scheduled syncs (used when schedule_type is CRON).
-        :param Sequence[_builtins.str] days_of_weeks: The days of the week for scheduled syncs (used when schedule_type is WEEKLY).
-        :param _builtins.int interval: The interval in minutes between syncs (used when schedule_type is INTERVAL).
-        :param _builtins.str schedule_type: The schedule type. Supported values: INTERVAL, DAILY, WEEKLY, MONTHLY, CRON.
-        :param _builtins.str time_of_day: The time of day for scheduled syncs (format: HH:MM).
+        :param _builtins.str cron: The cron expression for the sync schedule. Required when `schedule_type` is `CRON`.
+        :param Sequence[_builtins.str] days_of_weeks: The days of the week to run syncs, with `schedule_type` `INTERVAL` or `TIME_OF_DAY`. Supported values: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`. It can't be empty: to sync every day, list all seven days.
+        :param _builtins.int interval: The interval in minutes between syncs. Required when `schedule_type` is `INTERVAL`.
+        :param _builtins.str schedule_type: The schedule type. Supported values: `INTERVAL`, `TIME_OF_DAY`, `CRON`, `MANUAL`. Required when `schedule` is set.
+        :param _builtins.str time_of_day: The time of day to start syncs, in whole hours from `00:00` to `23:00`. Required when `schedule_type` is `TIME_OF_DAY`. Fivetran starts the sync at an offset of up to 60 minutes within this hour and returns that actual start time; Terraform treats a start time within the configured hour as the configured time.
         """
         if cron is not None:
             pulumi.set(__self__, "cron", cron)
@@ -382,7 +382,7 @@ class ConnectionV2Schedule(dict):
     @pulumi.getter
     def cron(self) -> Optional[_builtins.str]:
         """
-        The cron expression for scheduled syncs (used when schedule_type is CRON).
+        The cron expression for the sync schedule. Required when `schedule_type` is `CRON`.
         """
         return pulumi.get(self, "cron")
 
@@ -390,7 +390,7 @@ class ConnectionV2Schedule(dict):
     @pulumi.getter(name="daysOfWeeks")
     def days_of_weeks(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The days of the week for scheduled syncs (used when schedule_type is WEEKLY).
+        The days of the week to run syncs, with `schedule_type` `INTERVAL` or `TIME_OF_DAY`. Supported values: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`. It can't be empty: to sync every day, list all seven days.
         """
         return pulumi.get(self, "days_of_weeks")
 
@@ -398,7 +398,7 @@ class ConnectionV2Schedule(dict):
     @pulumi.getter
     def interval(self) -> Optional[_builtins.int]:
         """
-        The interval in minutes between syncs (used when schedule_type is INTERVAL).
+        The interval in minutes between syncs. Required when `schedule_type` is `INTERVAL`.
         """
         return pulumi.get(self, "interval")
 
@@ -406,7 +406,7 @@ class ConnectionV2Schedule(dict):
     @pulumi.getter(name="scheduleType")
     def schedule_type(self) -> Optional[_builtins.str]:
         """
-        The schedule type. Supported values: INTERVAL, DAILY, WEEKLY, MONTHLY, CRON.
+        The schedule type. Supported values: `INTERVAL`, `TIME_OF_DAY`, `CRON`, `MANUAL`. Required when `schedule` is set.
         """
         return pulumi.get(self, "schedule_type")
 
@@ -414,7 +414,7 @@ class ConnectionV2Schedule(dict):
     @pulumi.getter(name="timeOfDay")
     def time_of_day(self) -> Optional[_builtins.str]:
         """
-        The time of day for scheduled syncs (format: HH:MM).
+        The time of day to start syncs, in whole hours from `00:00` to `23:00`. Required when `schedule_type` is `TIME_OF_DAY`. Fivetran starts the sync at an offset of up to 60 minutes within this hour and returns that actual start time; Terraform treats a start time within the configured hour as the configured time.
         """
         return pulumi.get(self, "time_of_day")
 

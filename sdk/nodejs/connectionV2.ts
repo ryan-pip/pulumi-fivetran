@@ -102,7 +102,7 @@ export class ConnectionV2 extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * Sync start time. Only used when `syncFrequency` is `1440`.
+     * Sync start time. Only used when `syncFrequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
      */
     declare public readonly dailySyncTime: pulumi.Output<string>;
     /**
@@ -162,7 +162,7 @@ export class ConnectionV2 extends pulumi.CustomResource {
      */
     declare public readonly runSetupTests: pulumi.Output<boolean>;
     /**
-     * The connection schedule configuration.
+     * The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `syncFrequency` or `dailySyncTime`, because both would set the schedule in the same update.
      */
     declare public readonly schedule: pulumi.Output<outputs.ConnectionV2Schedule>;
     /**
@@ -186,7 +186,7 @@ export class ConnectionV2 extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly succeededAt: pulumi.Output<string>;
     /**
-     * The connection sync frequency in minutes.
+     * The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
      */
     declare public readonly syncFrequency: pulumi.Output<number>;
     /**
@@ -339,7 +339,7 @@ export interface ConnectionV2State {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * Sync start time. Only used when `syncFrequency` is `1440`.
+     * Sync start time. Only used when `syncFrequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
      */
     dailySyncTime?: pulumi.Input<string | undefined>;
     /**
@@ -399,7 +399,7 @@ export interface ConnectionV2State {
      */
     runSetupTests?: pulumi.Input<boolean | undefined>;
     /**
-     * The connection schedule configuration.
+     * The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `syncFrequency` or `dailySyncTime`, because both would set the schedule in the same update.
      */
     schedule?: pulumi.Input<inputs.ConnectionV2Schedule | undefined>;
     /**
@@ -423,7 +423,7 @@ export interface ConnectionV2State {
      */
     succeededAt?: pulumi.Input<string | undefined>;
     /**
-     * The connection sync frequency in minutes.
+     * The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
      */
     syncFrequency?: pulumi.Input<number | undefined>;
     /**
@@ -471,7 +471,7 @@ export interface ConnectionV2Args {
      */
     connectCardConfig?: pulumi.Input<inputs.ConnectionV2ConnectCardConfig | undefined>;
     /**
-     * Sync start time. Only used when `syncFrequency` is `1440`.
+     * Sync start time. Only used when `syncFrequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
      */
     dailySyncTime?: pulumi.Input<string | undefined>;
     /**
@@ -523,7 +523,7 @@ export interface ConnectionV2Args {
      */
     runSetupTests?: pulumi.Input<boolean | undefined>;
     /**
-     * The connection schedule configuration.
+     * The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `syncFrequency` or `dailySyncTime`, because both would set the schedule in the same update.
      */
     schedule?: pulumi.Input<inputs.ConnectionV2Schedule | undefined>;
     /**
@@ -535,7 +535,7 @@ export interface ConnectionV2Args {
      */
     service: pulumi.Input<string>;
     /**
-     * The connection sync frequency in minutes.
+     * The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
      */
     syncFrequency?: pulumi.Input<number | undefined>;
     /**

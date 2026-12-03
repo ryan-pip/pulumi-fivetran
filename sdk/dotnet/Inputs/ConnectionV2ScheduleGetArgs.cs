@@ -13,7 +13,7 @@ namespace Pulumi.Fivetran.Inputs
     public sealed class ConnectionV2ScheduleGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The cron expression for scheduled syncs (used when ScheduleType is CRON).
+        /// The cron expression for the sync schedule. Required when `ScheduleType` is `CRON`.
         /// </summary>
         [Input("cron")]
         public Input<string>? Cron { get; set; }
@@ -22,7 +22,7 @@ namespace Pulumi.Fivetran.Inputs
         private InputList<string>? _daysOfWeeks;
 
         /// <summary>
-        /// The days of the week for scheduled syncs (used when ScheduleType is WEEKLY).
+        /// The days of the week to run syncs, with `ScheduleType` `INTERVAL` or `TIME_OF_DAY`. Supported values: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`. It can't be empty: to sync every day, list all seven days.
         /// </summary>
         public InputList<string> DaysOfWeeks
         {
@@ -31,19 +31,19 @@ namespace Pulumi.Fivetran.Inputs
         }
 
         /// <summary>
-        /// The interval in minutes between syncs (used when ScheduleType is INTERVAL).
+        /// The interval in minutes between syncs. Required when `ScheduleType` is `INTERVAL`.
         /// </summary>
         [Input("interval")]
         public Input<int>? Interval { get; set; }
 
         /// <summary>
-        /// The schedule type. Supported values: INTERVAL, DAILY, WEEKLY, MONTHLY, CRON.
+        /// The schedule type. Supported values: `INTERVAL`, `TIME_OF_DAY`, `CRON`, `MANUAL`. Required when `Schedule` is set.
         /// </summary>
         [Input("scheduleType")]
         public Input<string>? ScheduleType { get; set; }
 
         /// <summary>
-        /// The time of day for scheduled syncs (format: HH:MM).
+        /// The time of day to start syncs, in whole hours from `00:00` to `23:00`. Required when `ScheduleType` is `TIME_OF_DAY`. Fivetran starts the sync at an offset of up to 60 minutes within this hour and returns that actual start time; Terraform treats a start time within the configured hour as the configured time.
         /// </summary>
         [Input("timeOfDay")]
         public Input<string>? TimeOfDay { get; set; }

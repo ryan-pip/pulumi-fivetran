@@ -108,7 +108,7 @@ namespace Pulumi.Fivetran
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Sync start time. Only used when `SyncFrequency` is `1440`.
+        /// Sync start time. Only used when `SyncFrequency` is `1440`. Can't be set together with `Schedule`, which is the recommended way to set the schedule.
         /// </summary>
         [Output("dailySyncTime")]
         public Output<string> DailySyncTime { get; private set; } = null!;
@@ -198,7 +198,7 @@ namespace Pulumi.Fivetran
         public Output<bool> RunSetupTests { get; private set; } = null!;
 
         /// <summary>
-        /// The connection schedule configuration.
+        /// The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `SyncFrequency` or `DailySyncTime`, because both would set the schedule in the same update.
         /// </summary>
         [Output("schedule")]
         public Output<Outputs.ConnectionV2Schedule> Schedule { get; private set; } = null!;
@@ -234,7 +234,7 @@ namespace Pulumi.Fivetran
         public Output<string> SucceededAt { get; private set; } = null!;
 
         /// <summary>
-        /// The connection sync frequency in minutes.
+        /// The connection sync frequency in minutes. Can't be set together with `Schedule`, which is the recommended way to set the schedule.
         /// </summary>
         [Output("syncFrequency")]
         public Output<int> SyncFrequency { get; private set; } = null!;
@@ -379,7 +379,7 @@ namespace Pulumi.Fivetran
         public Input<Inputs.ConnectionV2ConnectCardConfigArgs>? ConnectCardConfig { get; set; }
 
         /// <summary>
-        /// Sync start time. Only used when `SyncFrequency` is `1440`.
+        /// Sync start time. Only used when `SyncFrequency` is `1440`. Can't be set together with `Schedule`, which is the recommended way to set the schedule.
         /// </summary>
         [Input("dailySyncTime")]
         public Input<string>? DailySyncTime { get; set; }
@@ -457,7 +457,7 @@ namespace Pulumi.Fivetran
         public Input<bool>? RunSetupTests { get; set; }
 
         /// <summary>
-        /// The connection schedule configuration.
+        /// The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `SyncFrequency` or `DailySyncTime`, because both would set the schedule in the same update.
         /// </summary>
         [Input("schedule")]
         public Input<Inputs.ConnectionV2ScheduleArgs>? Schedule { get; set; }
@@ -475,7 +475,7 @@ namespace Pulumi.Fivetran
         public Input<string> Service { get; set; } = null!;
 
         /// <summary>
-        /// The connection sync frequency in minutes.
+        /// The connection sync frequency in minutes. Can't be set together with `Schedule`, which is the recommended way to set the schedule.
         /// </summary>
         [Input("syncFrequency")]
         public Input<int>? SyncFrequency { get; set; }
@@ -587,7 +587,7 @@ namespace Pulumi.Fivetran
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Sync start time. Only used when `SyncFrequency` is `1440`.
+        /// Sync start time. Only used when `SyncFrequency` is `1440`. Can't be set together with `Schedule`, which is the recommended way to set the schedule.
         /// </summary>
         [Input("dailySyncTime")]
         public Input<string>? DailySyncTime { get; set; }
@@ -677,7 +677,7 @@ namespace Pulumi.Fivetran
         public Input<bool>? RunSetupTests { get; set; }
 
         /// <summary>
-        /// The connection schedule configuration.
+        /// The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `SyncFrequency` or `DailySyncTime`, because both would set the schedule in the same update.
         /// </summary>
         [Input("schedule")]
         public Input<Inputs.ConnectionV2ScheduleGetArgs>? Schedule { get; set; }
@@ -713,7 +713,7 @@ namespace Pulumi.Fivetran
         public Input<string>? SucceededAt { get; set; }
 
         /// <summary>
-        /// The connection sync frequency in minutes.
+        /// The connection sync frequency in minutes. Can't be set together with `Schedule`, which is the recommended way to set the schedule.
         /// </summary>
         [Input("syncFrequency")]
         public Input<int>? SyncFrequency { get; set; }
