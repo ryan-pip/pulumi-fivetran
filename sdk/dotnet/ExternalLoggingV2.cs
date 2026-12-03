@@ -104,7 +104,7 @@ namespace Pulumi.Fivetran
     /// 
     /// &gt; The API masks secrets, so imported state does not contain them. Add the secret values to `Config` or `ConfigSecrets` yourself. Readonly fields are not imported, because `Config` doesn't accept them.
     /// 
-    /// &gt; Import tracks every config field the API returns, including defaults Fivetran added. If your configuration leaves some of them out, the first apply stops tracking them without changing them on the log service, and the plan shows a warning that lists them. To clear such a field, set it to `Null` in `Config`.
+    /// &gt; Import tracks every config field the API returns, including defaults Fivetran added. A field your configuration leaves out stays in state and isn't sent to the API, so the plan doesn't show it as removed. If the same plan changes other `Config` fields, the plan does show it as removed and a warning lists it: the apply stops tracking it without changing it on the log service. To clear such a field, set it to `Null` in `Config`.
     /// </summary>
     [FivetranResourceType("fivetran:index/externalLoggingV2:ExternalLoggingV2")]
     public partial class ExternalLoggingV2 : global::Pulumi.CustomResource

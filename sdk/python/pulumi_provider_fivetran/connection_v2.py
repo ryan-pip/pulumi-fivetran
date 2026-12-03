@@ -62,7 +62,7 @@ class ConnectionV2Args:
                Write-only service-specific connection configuration fields, merged with `config` when sent to the API. Accepts ephemeral values and is never stored in the plan or state. A field must not be set in both `config` and `config_secrets`. Mutable fields are sent on migration from `config` or when `config_secrets_version` changes. Immutable and read-only fields are excluded from updates. Requires Terraform 1.11 or later. See Secrets in config.
         :param pulumi.Input[_builtins.int] config_secrets_version: Version of `config_secrets`. Change it to send the current mutable `config_secrets` values to the API.
         :param pulumi.Input['ConnectionV2ConnectCardConfigArgs'] connect_card_config: Configuration for the interactive Connect Card setup flow.
-        :param pulumi.Input[_builtins.str] daily_sync_time: Sync start time. Only used when `sync_frequency` is `1440`.
+        :param pulumi.Input[_builtins.str] daily_sync_time: Sync start time. Only used when `sync_frequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         :param pulumi.Input[_builtins.bool] data_checks: Specifies whether data validation is enabled for the connection.
         :param pulumi.Input[_builtins.str] data_delay_sensitivity: The level of data delay notification threshold. Possible values: `LOW`, `NORMAL`, `HIGH`, `CUSTOM`, `SYNC_FREQUENCY`.
         :param pulumi.Input[_builtins.int] data_delay_threshold: Custom sync delay notification threshold in minutes. Only used when `data_delay_sensitivity` is `CUSTOM`.
@@ -73,9 +73,9 @@ class ConnectionV2Args:
         :param pulumi.Input[_builtins.str] private_link_id: The private link ID. Required when `networking_method` is `PrivateLink`.
         :param pulumi.Input[_builtins.str] proxy_agent_id: The ID of the proxy agent to use. Required when `networking_method` is `ProxyAgent`.
         :param pulumi.Input[_builtins.bool] run_setup_tests: Whether to run setup tests when creating or updating the connection.
-        :param pulumi.Input['ConnectionV2ScheduleArgs'] schedule: The connection schedule configuration.
+        :param pulumi.Input['ConnectionV2ScheduleArgs'] schedule: The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `sync_frequency` or `daily_sync_time`, because both would set the schedule in the same update.
         :param pulumi.Input[_builtins.str] schedule_type: The connection schedule configuration type. Supported values: `auto`, `manual`.
-        :param pulumi.Input[_builtins.int] sync_frequency: The connection sync frequency in minutes.
+        :param pulumi.Input[_builtins.int] sync_frequency: The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         :param pulumi.Input[_builtins.bool] trust_certificates: Whether Fivetran should trust certificates automatically.
         :param pulumi.Input[_builtins.bool] trust_fingerprints: Whether Fivetran should trust SSH fingerprints automatically.
         """
@@ -255,7 +255,7 @@ class ConnectionV2Args:
     @pulumi.getter(name="dailySyncTime")
     def daily_sync_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Sync start time. Only used when `sync_frequency` is `1440`.
+        Sync start time. Only used when `sync_frequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         """
         return pulumi.get(self, "daily_sync_time")
 
@@ -387,7 +387,7 @@ class ConnectionV2Args:
     @pulumi.getter
     def schedule(self) -> pulumi.Input[Optional['ConnectionV2ScheduleArgs']]:
         """
-        The connection schedule configuration.
+        The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `sync_frequency` or `daily_sync_time`, because both would set the schedule in the same update.
         """
         return pulumi.get(self, "schedule")
 
@@ -411,7 +411,7 @@ class ConnectionV2Args:
     @pulumi.getter(name="syncFrequency")
     def sync_frequency(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The connection sync frequency in minutes.
+        The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         """
         return pulumi.get(self, "sync_frequency")
 
@@ -494,7 +494,7 @@ class _ConnectionV2State:
         :param pulumi.Input['ConnectionV2ConnectCardConfigArgs'] connect_card_config: Configuration for the interactive Connect Card setup flow.
         :param pulumi.Input[_builtins.str] connected_by: The unique identifier of the user who created the connection in your account.
         :param pulumi.Input[_builtins.str] created_at: The timestamp of the time the connection was created in your account.
-        :param pulumi.Input[_builtins.str] daily_sync_time: Sync start time. Only used when `sync_frequency` is `1440`.
+        :param pulumi.Input[_builtins.str] daily_sync_time: Sync start time. Only used when `sync_frequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         :param pulumi.Input[_builtins.bool] data_checks: Specifies whether data validation is enabled for the connection.
         :param pulumi.Input[_builtins.str] data_delay_sensitivity: The level of data delay notification threshold. Possible values: `LOW`, `NORMAL`, `HIGH`, `CUSTOM`, `SYNC_FREQUENCY`.
         :param pulumi.Input[_builtins.int] data_delay_threshold: Custom sync delay notification threshold in minutes. Only used when `data_delay_sensitivity` is `CUSTOM`.
@@ -509,13 +509,13 @@ class _ConnectionV2State:
         :param pulumi.Input[_builtins.str] private_link_id: The private link ID. Required when `networking_method` is `PrivateLink`.
         :param pulumi.Input[_builtins.str] proxy_agent_id: The ID of the proxy agent to use. Required when `networking_method` is `ProxyAgent`.
         :param pulumi.Input[_builtins.bool] run_setup_tests: Whether to run setup tests when creating or updating the connection.
-        :param pulumi.Input['ConnectionV2ScheduleArgs'] schedule: The connection schedule configuration.
+        :param pulumi.Input['ConnectionV2ScheduleArgs'] schedule: The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `sync_frequency` or `daily_sync_time`, because both would set the schedule in the same update.
         :param pulumi.Input[_builtins.str] schedule_type: The connection schedule configuration type. Supported values: `auto`, `manual`.
         :param pulumi.Input[_builtins.str] service: The connection service type (e.g., `postgres`, `mysql`, `s3`, `snowflake`). Changing this forces the connection to be replaced.
         :param pulumi.Input[_builtins.str] service_version: The connection type version within the Fivetran system.
         :param pulumi.Input['ConnectionV2StatusArgs'] status: The current connection status (setup state, sync state, tasks, and warnings).
         :param pulumi.Input[_builtins.str] succeeded_at: The timestamp of the time the connection sync succeeded last time.
-        :param pulumi.Input[_builtins.int] sync_frequency: The connection sync frequency in minutes.
+        :param pulumi.Input[_builtins.int] sync_frequency: The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         :param pulumi.Input[_builtins.bool] trust_certificates: Whether Fivetran should trust certificates automatically.
         :param pulumi.Input[_builtins.bool] trust_fingerprints: Whether Fivetran should trust SSH fingerprints automatically.
         """
@@ -700,7 +700,7 @@ class _ConnectionV2State:
     @pulumi.getter(name="dailySyncTime")
     def daily_sync_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Sync start time. Only used when `sync_frequency` is `1440`.
+        Sync start time. Only used when `sync_frequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         """
         return pulumi.get(self, "daily_sync_time")
 
@@ -880,7 +880,7 @@ class _ConnectionV2State:
     @pulumi.getter
     def schedule(self) -> pulumi.Input[Optional['ConnectionV2ScheduleArgs']]:
         """
-        The connection schedule configuration.
+        The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `sync_frequency` or `daily_sync_time`, because both would set the schedule in the same update.
         """
         return pulumi.get(self, "schedule")
 
@@ -952,7 +952,7 @@ class _ConnectionV2State:
     @pulumi.getter(name="syncFrequency")
     def sync_frequency(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The connection sync frequency in minutes.
+        The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         """
         return pulumi.get(self, "sync_frequency")
 
@@ -1057,7 +1057,7 @@ class ConnectionV2(pulumi.CustomResource):
                Write-only service-specific connection configuration fields, merged with `config` when sent to the API. Accepts ephemeral values and is never stored in the plan or state. A field must not be set in both `config` and `config_secrets`. Mutable fields are sent on migration from `config` or when `config_secrets_version` changes. Immutable and read-only fields are excluded from updates. Requires Terraform 1.11 or later. See Secrets in config.
         :param pulumi.Input[_builtins.int] config_secrets_version: Version of `config_secrets`. Change it to send the current mutable `config_secrets` values to the API.
         :param pulumi.Input[Union['ConnectionV2ConnectCardConfigArgs', 'ConnectionV2ConnectCardConfigArgsDict']] connect_card_config: Configuration for the interactive Connect Card setup flow.
-        :param pulumi.Input[_builtins.str] daily_sync_time: Sync start time. Only used when `sync_frequency` is `1440`.
+        :param pulumi.Input[_builtins.str] daily_sync_time: Sync start time. Only used when `sync_frequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         :param pulumi.Input[_builtins.bool] data_checks: Specifies whether data validation is enabled for the connection.
         :param pulumi.Input[_builtins.str] data_delay_sensitivity: The level of data delay notification threshold. Possible values: `LOW`, `NORMAL`, `HIGH`, `CUSTOM`, `SYNC_FREQUENCY`.
         :param pulumi.Input[_builtins.int] data_delay_threshold: Custom sync delay notification threshold in minutes. Only used when `data_delay_sensitivity` is `CUSTOM`.
@@ -1070,10 +1070,10 @@ class ConnectionV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] private_link_id: The private link ID. Required when `networking_method` is `PrivateLink`.
         :param pulumi.Input[_builtins.str] proxy_agent_id: The ID of the proxy agent to use. Required when `networking_method` is `ProxyAgent`.
         :param pulumi.Input[_builtins.bool] run_setup_tests: Whether to run setup tests when creating or updating the connection.
-        :param pulumi.Input[Union['ConnectionV2ScheduleArgs', 'ConnectionV2ScheduleArgsDict']] schedule: The connection schedule configuration.
+        :param pulumi.Input[Union['ConnectionV2ScheduleArgs', 'ConnectionV2ScheduleArgsDict']] schedule: The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `sync_frequency` or `daily_sync_time`, because both would set the schedule in the same update.
         :param pulumi.Input[_builtins.str] schedule_type: The connection schedule configuration type. Supported values: `auto`, `manual`.
         :param pulumi.Input[_builtins.str] service: The connection service type (e.g., `postgres`, `mysql`, `s3`, `snowflake`). Changing this forces the connection to be replaced.
-        :param pulumi.Input[_builtins.int] sync_frequency: The connection sync frequency in minutes.
+        :param pulumi.Input[_builtins.int] sync_frequency: The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         :param pulumi.Input[_builtins.bool] trust_certificates: Whether Fivetran should trust certificates automatically.
         :param pulumi.Input[_builtins.bool] trust_fingerprints: Whether Fivetran should trust SSH fingerprints automatically.
         """
@@ -1263,7 +1263,7 @@ class ConnectionV2(pulumi.CustomResource):
         :param pulumi.Input[Union['ConnectionV2ConnectCardConfigArgs', 'ConnectionV2ConnectCardConfigArgsDict']] connect_card_config: Configuration for the interactive Connect Card setup flow.
         :param pulumi.Input[_builtins.str] connected_by: The unique identifier of the user who created the connection in your account.
         :param pulumi.Input[_builtins.str] created_at: The timestamp of the time the connection was created in your account.
-        :param pulumi.Input[_builtins.str] daily_sync_time: Sync start time. Only used when `sync_frequency` is `1440`.
+        :param pulumi.Input[_builtins.str] daily_sync_time: Sync start time. Only used when `sync_frequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         :param pulumi.Input[_builtins.bool] data_checks: Specifies whether data validation is enabled for the connection.
         :param pulumi.Input[_builtins.str] data_delay_sensitivity: The level of data delay notification threshold. Possible values: `LOW`, `NORMAL`, `HIGH`, `CUSTOM`, `SYNC_FREQUENCY`.
         :param pulumi.Input[_builtins.int] data_delay_threshold: Custom sync delay notification threshold in minutes. Only used when `data_delay_sensitivity` is `CUSTOM`.
@@ -1278,13 +1278,13 @@ class ConnectionV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] private_link_id: The private link ID. Required when `networking_method` is `PrivateLink`.
         :param pulumi.Input[_builtins.str] proxy_agent_id: The ID of the proxy agent to use. Required when `networking_method` is `ProxyAgent`.
         :param pulumi.Input[_builtins.bool] run_setup_tests: Whether to run setup tests when creating or updating the connection.
-        :param pulumi.Input[Union['ConnectionV2ScheduleArgs', 'ConnectionV2ScheduleArgsDict']] schedule: The connection schedule configuration.
+        :param pulumi.Input[Union['ConnectionV2ScheduleArgs', 'ConnectionV2ScheduleArgsDict']] schedule: The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `sync_frequency` or `daily_sync_time`, because both would set the schedule in the same update.
         :param pulumi.Input[_builtins.str] schedule_type: The connection schedule configuration type. Supported values: `auto`, `manual`.
         :param pulumi.Input[_builtins.str] service: The connection service type (e.g., `postgres`, `mysql`, `s3`, `snowflake`). Changing this forces the connection to be replaced.
         :param pulumi.Input[_builtins.str] service_version: The connection type version within the Fivetran system.
         :param pulumi.Input[Union['ConnectionV2StatusArgs', 'ConnectionV2StatusArgsDict']] status: The current connection status (setup state, sync state, tasks, and warnings).
         :param pulumi.Input[_builtins.str] succeeded_at: The timestamp of the time the connection sync succeeded last time.
-        :param pulumi.Input[_builtins.int] sync_frequency: The connection sync frequency in minutes.
+        :param pulumi.Input[_builtins.int] sync_frequency: The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         :param pulumi.Input[_builtins.bool] trust_certificates: Whether Fivetran should trust certificates automatically.
         :param pulumi.Input[_builtins.bool] trust_fingerprints: Whether Fivetran should trust SSH fingerprints automatically.
         """
@@ -1405,7 +1405,7 @@ class ConnectionV2(pulumi.CustomResource):
     @pulumi.getter(name="dailySyncTime")
     def daily_sync_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Sync start time. Only used when `sync_frequency` is `1440`.
+        Sync start time. Only used when `sync_frequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         """
         return pulumi.get(self, "daily_sync_time")
 
@@ -1525,7 +1525,7 @@ class ConnectionV2(pulumi.CustomResource):
     @pulumi.getter
     def schedule(self) -> pulumi.Output['outputs.ConnectionV2Schedule']:
         """
-        The connection schedule configuration.
+        The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `sync_frequency` or `daily_sync_time`, because both would set the schedule in the same update.
         """
         return pulumi.get(self, "schedule")
 
@@ -1573,7 +1573,7 @@ class ConnectionV2(pulumi.CustomResource):
     @pulumi.getter(name="syncFrequency")
     def sync_frequency(self) -> pulumi.Output[_builtins.int]:
         """
-        The connection sync frequency in minutes.
+        The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
         """
         return pulumi.get(self, "sync_frequency")
 

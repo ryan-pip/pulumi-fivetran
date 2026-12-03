@@ -80,7 +80,7 @@ type ConnectionV2 struct {
 	ConnectedBy pulumi.StringOutput `pulumi:"connectedBy"`
 	// The timestamp of the time the connection was created in your account.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Sync start time. Only used when `syncFrequency` is `1440`.
+	// Sync start time. Only used when `syncFrequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 	DailySyncTime pulumi.StringOutput `pulumi:"dailySyncTime"`
 	// Specifies whether data validation is enabled for the connection.
 	DataChecks pulumi.BoolOutput `pulumi:"dataChecks"`
@@ -110,7 +110,7 @@ type ConnectionV2 struct {
 	ProxyAgentId pulumi.StringOutput `pulumi:"proxyAgentId"`
 	// Whether to run setup tests when creating or updating the connection.
 	RunSetupTests pulumi.BoolOutput `pulumi:"runSetupTests"`
-	// The connection schedule configuration.
+	// The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `syncFrequency` or `dailySyncTime`, because both would set the schedule in the same update.
 	Schedule ConnectionV2ScheduleOutput `pulumi:"schedule"`
 	// The connection schedule configuration type. Supported values: `auto`, `manual`.
 	ScheduleType pulumi.StringOutput `pulumi:"scheduleType"`
@@ -122,7 +122,7 @@ type ConnectionV2 struct {
 	Status ConnectionV2StatusOutput `pulumi:"status"`
 	// The timestamp of the time the connection sync succeeded last time.
 	SucceededAt pulumi.StringOutput `pulumi:"succeededAt"`
-	// The connection sync frequency in minutes.
+	// The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 	SyncFrequency pulumi.IntOutput `pulumi:"syncFrequency"`
 	// Whether Fivetran should trust certificates automatically.
 	TrustCertificates pulumi.BoolOutput `pulumi:"trustCertificates"`
@@ -204,7 +204,7 @@ type connectionV2State struct {
 	ConnectedBy *string `pulumi:"connectedBy"`
 	// The timestamp of the time the connection was created in your account.
 	CreatedAt *string `pulumi:"createdAt"`
-	// Sync start time. Only used when `syncFrequency` is `1440`.
+	// Sync start time. Only used when `syncFrequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 	DailySyncTime *string `pulumi:"dailySyncTime"`
 	// Specifies whether data validation is enabled for the connection.
 	DataChecks *bool `pulumi:"dataChecks"`
@@ -234,7 +234,7 @@ type connectionV2State struct {
 	ProxyAgentId *string `pulumi:"proxyAgentId"`
 	// Whether to run setup tests when creating or updating the connection.
 	RunSetupTests *bool `pulumi:"runSetupTests"`
-	// The connection schedule configuration.
+	// The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `syncFrequency` or `dailySyncTime`, because both would set the schedule in the same update.
 	Schedule *ConnectionV2Schedule `pulumi:"schedule"`
 	// The connection schedule configuration type. Supported values: `auto`, `manual`.
 	ScheduleType *string `pulumi:"scheduleType"`
@@ -246,7 +246,7 @@ type connectionV2State struct {
 	Status *ConnectionV2Status `pulumi:"status"`
 	// The timestamp of the time the connection sync succeeded last time.
 	SucceededAt *string `pulumi:"succeededAt"`
-	// The connection sync frequency in minutes.
+	// The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 	SyncFrequency *int `pulumi:"syncFrequency"`
 	// Whether Fivetran should trust certificates automatically.
 	TrustCertificates *bool `pulumi:"trustCertificates"`
@@ -275,7 +275,7 @@ type ConnectionV2State struct {
 	ConnectedBy pulumi.StringPtrInput
 	// The timestamp of the time the connection was created in your account.
 	CreatedAt pulumi.StringPtrInput
-	// Sync start time. Only used when `syncFrequency` is `1440`.
+	// Sync start time. Only used when `syncFrequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 	DailySyncTime pulumi.StringPtrInput
 	// Specifies whether data validation is enabled for the connection.
 	DataChecks pulumi.BoolPtrInput
@@ -305,7 +305,7 @@ type ConnectionV2State struct {
 	ProxyAgentId pulumi.StringPtrInput
 	// Whether to run setup tests when creating or updating the connection.
 	RunSetupTests pulumi.BoolPtrInput
-	// The connection schedule configuration.
+	// The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `syncFrequency` or `dailySyncTime`, because both would set the schedule in the same update.
 	Schedule ConnectionV2SchedulePtrInput
 	// The connection schedule configuration type. Supported values: `auto`, `manual`.
 	ScheduleType pulumi.StringPtrInput
@@ -317,7 +317,7 @@ type ConnectionV2State struct {
 	Status ConnectionV2StatusPtrInput
 	// The timestamp of the time the connection sync succeeded last time.
 	SucceededAt pulumi.StringPtrInput
-	// The connection sync frequency in minutes.
+	// The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 	SyncFrequency pulumi.IntPtrInput
 	// Whether Fivetran should trust certificates automatically.
 	TrustCertificates pulumi.BoolPtrInput
@@ -346,7 +346,7 @@ type connectionV2Args struct {
 	ConfigSecretsVersion *int `pulumi:"configSecretsVersion"`
 	// Configuration for the interactive Connect Card setup flow.
 	ConnectCardConfig *ConnectionV2ConnectCardConfig `pulumi:"connectCardConfig"`
-	// Sync start time. Only used when `syncFrequency` is `1440`.
+	// Sync start time. Only used when `syncFrequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 	DailySyncTime *string `pulumi:"dailySyncTime"`
 	// Specifies whether data validation is enabled for the connection.
 	DataChecks *bool `pulumi:"dataChecks"`
@@ -372,13 +372,13 @@ type connectionV2Args struct {
 	ProxyAgentId *string `pulumi:"proxyAgentId"`
 	// Whether to run setup tests when creating or updating the connection.
 	RunSetupTests *bool `pulumi:"runSetupTests"`
-	// The connection schedule configuration.
+	// The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `syncFrequency` or `dailySyncTime`, because both would set the schedule in the same update.
 	Schedule *ConnectionV2Schedule `pulumi:"schedule"`
 	// The connection schedule configuration type. Supported values: `auto`, `manual`.
 	ScheduleType *string `pulumi:"scheduleType"`
 	// The connection service type (e.g., `postgres`, `mysql`, `s3`, `snowflake`). Changing this forces the connection to be replaced.
 	Service string `pulumi:"service"`
-	// The connection sync frequency in minutes.
+	// The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 	SyncFrequency *int `pulumi:"syncFrequency"`
 	// Whether Fivetran should trust certificates automatically.
 	TrustCertificates *bool `pulumi:"trustCertificates"`
@@ -404,7 +404,7 @@ type ConnectionV2Args struct {
 	ConfigSecretsVersion pulumi.IntPtrInput
 	// Configuration for the interactive Connect Card setup flow.
 	ConnectCardConfig ConnectionV2ConnectCardConfigPtrInput
-	// Sync start time. Only used when `syncFrequency` is `1440`.
+	// Sync start time. Only used when `syncFrequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 	DailySyncTime pulumi.StringPtrInput
 	// Specifies whether data validation is enabled for the connection.
 	DataChecks pulumi.BoolPtrInput
@@ -430,13 +430,13 @@ type ConnectionV2Args struct {
 	ProxyAgentId pulumi.StringPtrInput
 	// Whether to run setup tests when creating or updating the connection.
 	RunSetupTests pulumi.BoolPtrInput
-	// The connection schedule configuration.
+	// The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `syncFrequency` or `dailySyncTime`, because both would set the schedule in the same update.
 	Schedule ConnectionV2SchedulePtrInput
 	// The connection schedule configuration type. Supported values: `auto`, `manual`.
 	ScheduleType pulumi.StringPtrInput
 	// The connection service type (e.g., `postgres`, `mysql`, `s3`, `snowflake`). Changing this forces the connection to be replaced.
 	Service pulumi.StringInput
-	// The connection sync frequency in minutes.
+	// The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 	SyncFrequency pulumi.IntPtrInput
 	// Whether Fivetran should trust certificates automatically.
 	TrustCertificates pulumi.BoolPtrInput
@@ -578,7 +578,7 @@ func (o ConnectionV2Output) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConnectionV2) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Sync start time. Only used when `syncFrequency` is `1440`.
+// Sync start time. Only used when `syncFrequency` is `1440`. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 func (o ConnectionV2Output) DailySyncTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConnectionV2) pulumi.StringOutput { return v.DailySyncTime }).(pulumi.StringOutput)
 }
@@ -653,7 +653,7 @@ func (o ConnectionV2Output) RunSetupTests() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ConnectionV2) pulumi.BoolOutput { return v.RunSetupTests }).(pulumi.BoolOutput)
 }
 
-// The connection schedule configuration.
+// The connection schedule configuration. This is the recommended way to set the schedule. It can't be set together with `syncFrequency` or `dailySyncTime`, because both would set the schedule in the same update.
 func (o ConnectionV2Output) Schedule() ConnectionV2ScheduleOutput {
 	return o.ApplyT(func(v *ConnectionV2) ConnectionV2ScheduleOutput { return v.Schedule }).(ConnectionV2ScheduleOutput)
 }
@@ -683,7 +683,7 @@ func (o ConnectionV2Output) SucceededAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConnectionV2) pulumi.StringOutput { return v.SucceededAt }).(pulumi.StringOutput)
 }
 
-// The connection sync frequency in minutes.
+// The connection sync frequency in minutes. Can't be set together with `schedule`, which is the recommended way to set the schedule.
 func (o ConnectionV2Output) SyncFrequency() pulumi.IntOutput {
 	return o.ApplyT(func(v *ConnectionV2) pulumi.IntOutput { return v.SyncFrequency }).(pulumi.IntOutput)
 }

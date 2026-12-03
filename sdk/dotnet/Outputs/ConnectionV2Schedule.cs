@@ -14,23 +14,23 @@ namespace Pulumi.Fivetran.Outputs
     public sealed class ConnectionV2Schedule
     {
         /// <summary>
-        /// The cron expression for scheduled syncs (used when ScheduleType is CRON).
+        /// The cron expression for the sync schedule. Required when `ScheduleType` is `CRON`.
         /// </summary>
         public readonly string? Cron;
         /// <summary>
-        /// The days of the week for scheduled syncs (used when ScheduleType is WEEKLY).
+        /// The days of the week to run syncs, with `ScheduleType` `INTERVAL` or `TIME_OF_DAY`. Supported values: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`. It can't be empty: to sync every day, list all seven days.
         /// </summary>
         public readonly ImmutableArray<string> DaysOfWeeks;
         /// <summary>
-        /// The interval in minutes between syncs (used when ScheduleType is INTERVAL).
+        /// The interval in minutes between syncs. Required when `ScheduleType` is `INTERVAL`.
         /// </summary>
         public readonly int? Interval;
         /// <summary>
-        /// The schedule type. Supported values: INTERVAL, DAILY, WEEKLY, MONTHLY, CRON.
+        /// The schedule type. Supported values: `INTERVAL`, `TIME_OF_DAY`, `CRON`, `MANUAL`. Required when `Schedule` is set.
         /// </summary>
         public readonly string? ScheduleType;
         /// <summary>
-        /// The time of day for scheduled syncs (format: HH:MM).
+        /// The time of day to start syncs, in whole hours from `00:00` to `23:00`. Required when `ScheduleType` is `TIME_OF_DAY`. Fivetran starts the sync at an offset of up to 60 minutes within this hour and returns that actual start time; Terraform treats a start time within the configured hour as the configured time.
         /// </summary>
         public readonly string? TimeOfDay;
 

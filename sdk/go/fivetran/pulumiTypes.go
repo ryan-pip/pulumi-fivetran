@@ -520,15 +520,15 @@ func (o ConnectionV2DestinationConfigurationPtrOutput) VirtualWarehouse() pulumi
 }
 
 type ConnectionV2Schedule struct {
-	// The cron expression for scheduled syncs (used when scheduleType is CRON).
+	// The cron expression for the sync schedule. Required when `scheduleType` is `CRON`.
 	Cron *string `pulumi:"cron"`
-	// The days of the week for scheduled syncs (used when scheduleType is WEEKLY).
+	// The days of the week to run syncs, with `scheduleType` `INTERVAL` or `TIME_OF_DAY`. Supported values: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`. It can't be empty: to sync every day, list all seven days.
 	DaysOfWeeks []string `pulumi:"daysOfWeeks"`
-	// The interval in minutes between syncs (used when scheduleType is INTERVAL).
+	// The interval in minutes between syncs. Required when `scheduleType` is `INTERVAL`.
 	Interval *int `pulumi:"interval"`
-	// The schedule type. Supported values: INTERVAL, DAILY, WEEKLY, MONTHLY, CRON.
+	// The schedule type. Supported values: `INTERVAL`, `TIME_OF_DAY`, `CRON`, `MANUAL`. Required when `schedule` is set.
 	ScheduleType *string `pulumi:"scheduleType"`
-	// The time of day for scheduled syncs (format: HH:MM).
+	// The time of day to start syncs, in whole hours from `00:00` to `23:00`. Required when `scheduleType` is `TIME_OF_DAY`. Fivetran starts the sync at an offset of up to 60 minutes within this hour and returns that actual start time; Terraform treats a start time within the configured hour as the configured time.
 	TimeOfDay *string `pulumi:"timeOfDay"`
 }
 
@@ -544,15 +544,15 @@ type ConnectionV2ScheduleInput interface {
 }
 
 type ConnectionV2ScheduleArgs struct {
-	// The cron expression for scheduled syncs (used when scheduleType is CRON).
+	// The cron expression for the sync schedule. Required when `scheduleType` is `CRON`.
 	Cron pulumi.StringPtrInput `pulumi:"cron"`
-	// The days of the week for scheduled syncs (used when scheduleType is WEEKLY).
+	// The days of the week to run syncs, with `scheduleType` `INTERVAL` or `TIME_OF_DAY`. Supported values: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`. It can't be empty: to sync every day, list all seven days.
 	DaysOfWeeks pulumi.StringArrayInput `pulumi:"daysOfWeeks"`
-	// The interval in minutes between syncs (used when scheduleType is INTERVAL).
+	// The interval in minutes between syncs. Required when `scheduleType` is `INTERVAL`.
 	Interval pulumi.IntPtrInput `pulumi:"interval"`
-	// The schedule type. Supported values: INTERVAL, DAILY, WEEKLY, MONTHLY, CRON.
+	// The schedule type. Supported values: `INTERVAL`, `TIME_OF_DAY`, `CRON`, `MANUAL`. Required when `schedule` is set.
 	ScheduleType pulumi.StringPtrInput `pulumi:"scheduleType"`
-	// The time of day for scheduled syncs (format: HH:MM).
+	// The time of day to start syncs, in whole hours from `00:00` to `23:00`. Required when `scheduleType` is `TIME_OF_DAY`. Fivetran starts the sync at an offset of up to 60 minutes within this hour and returns that actual start time; Terraform treats a start time within the configured hour as the configured time.
 	TimeOfDay pulumi.StringPtrInput `pulumi:"timeOfDay"`
 }
 
@@ -633,27 +633,27 @@ func (o ConnectionV2ScheduleOutput) ToConnectionV2SchedulePtrOutputWithContext(c
 	}).(ConnectionV2SchedulePtrOutput)
 }
 
-// The cron expression for scheduled syncs (used when scheduleType is CRON).
+// The cron expression for the sync schedule. Required when `scheduleType` is `CRON`.
 func (o ConnectionV2ScheduleOutput) Cron() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionV2Schedule) *string { return v.Cron }).(pulumi.StringPtrOutput)
 }
 
-// The days of the week for scheduled syncs (used when scheduleType is WEEKLY).
+// The days of the week to run syncs, with `scheduleType` `INTERVAL` or `TIME_OF_DAY`. Supported values: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`. It can't be empty: to sync every day, list all seven days.
 func (o ConnectionV2ScheduleOutput) DaysOfWeeks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ConnectionV2Schedule) []string { return v.DaysOfWeeks }).(pulumi.StringArrayOutput)
 }
 
-// The interval in minutes between syncs (used when scheduleType is INTERVAL).
+// The interval in minutes between syncs. Required when `scheduleType` is `INTERVAL`.
 func (o ConnectionV2ScheduleOutput) Interval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ConnectionV2Schedule) *int { return v.Interval }).(pulumi.IntPtrOutput)
 }
 
-// The schedule type. Supported values: INTERVAL, DAILY, WEEKLY, MONTHLY, CRON.
+// The schedule type. Supported values: `INTERVAL`, `TIME_OF_DAY`, `CRON`, `MANUAL`. Required when `schedule` is set.
 func (o ConnectionV2ScheduleOutput) ScheduleType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionV2Schedule) *string { return v.ScheduleType }).(pulumi.StringPtrOutput)
 }
 
-// The time of day for scheduled syncs (format: HH:MM).
+// The time of day to start syncs, in whole hours from `00:00` to `23:00`. Required when `scheduleType` is `TIME_OF_DAY`. Fivetran starts the sync at an offset of up to 60 minutes within this hour and returns that actual start time; Terraform treats a start time within the configured hour as the configured time.
 func (o ConnectionV2ScheduleOutput) TimeOfDay() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ConnectionV2Schedule) *string { return v.TimeOfDay }).(pulumi.StringPtrOutput)
 }
@@ -682,7 +682,7 @@ func (o ConnectionV2SchedulePtrOutput) Elem() ConnectionV2ScheduleOutput {
 	}).(ConnectionV2ScheduleOutput)
 }
 
-// The cron expression for scheduled syncs (used when scheduleType is CRON).
+// The cron expression for the sync schedule. Required when `scheduleType` is `CRON`.
 func (o ConnectionV2SchedulePtrOutput) Cron() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionV2Schedule) *string {
 		if v == nil {
@@ -692,7 +692,7 @@ func (o ConnectionV2SchedulePtrOutput) Cron() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The days of the week for scheduled syncs (used when scheduleType is WEEKLY).
+// The days of the week to run syncs, with `scheduleType` `INTERVAL` or `TIME_OF_DAY`. Supported values: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`. It can't be empty: to sync every day, list all seven days.
 func (o ConnectionV2SchedulePtrOutput) DaysOfWeeks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ConnectionV2Schedule) []string {
 		if v == nil {
@@ -702,7 +702,7 @@ func (o ConnectionV2SchedulePtrOutput) DaysOfWeeks() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// The interval in minutes between syncs (used when scheduleType is INTERVAL).
+// The interval in minutes between syncs. Required when `scheduleType` is `INTERVAL`.
 func (o ConnectionV2SchedulePtrOutput) Interval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ConnectionV2Schedule) *int {
 		if v == nil {
@@ -712,7 +712,7 @@ func (o ConnectionV2SchedulePtrOutput) Interval() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The schedule type. Supported values: INTERVAL, DAILY, WEEKLY, MONTHLY, CRON.
+// The schedule type. Supported values: `INTERVAL`, `TIME_OF_DAY`, `CRON`, `MANUAL`. Required when `schedule` is set.
 func (o ConnectionV2SchedulePtrOutput) ScheduleType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionV2Schedule) *string {
 		if v == nil {
@@ -722,7 +722,7 @@ func (o ConnectionV2SchedulePtrOutput) ScheduleType() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The time of day for scheduled syncs (format: HH:MM).
+// The time of day to start syncs, in whole hours from `00:00` to `23:00`. Required when `scheduleType` is `TIME_OF_DAY`. Fivetran starts the sync at an offset of up to 60 minutes within this hour and returns that actual start time; Terraform treats a start time within the configured hour as the configured time.
 func (o ConnectionV2SchedulePtrOutput) TimeOfDay() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectionV2Schedule) *string {
 		if v == nil {
